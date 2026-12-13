@@ -31,11 +31,17 @@ jobs:
           enablement: true
         continue-on-error: true
 
+      - name: Prepare site
+        if: steps.pages.outcome == 'success'
+        run: |
+          mkdir -p _site
+          cp *.html *.css .nojekyll _site/
+
       - name: Upload site
         if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy
         if: steps.pages.outcome == 'success'
